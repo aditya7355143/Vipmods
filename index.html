@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TG :- @ADITYA_TRADER6900</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d0f1a 0%, #141a33 100%);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 380px;
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            animation: fadeIn 1s ease;
+        }
+
+        /* LOGIN PAGE */
+        #login-box {
+            background: rgba(10, 15, 30, 0.95);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #login-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent, 
+                rgba(0, 255, 255, 0.1), 
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite linear;
+            z-index: 0;
+        }
+
+        #login-box h1 {
+            font-size: 24px;
+            color: cyan;
+            font-weight: bold;
+            text-shadow: 0 0 10px cyan, 0 0 20px cyan;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        .input-group {
+            position: relative;
+            margin: 20px 0;
+            z-index: 1;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: cyan;
+            box-shadow: 0 0 15px cyan;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, cyan, #00b3b3);
+            color: black;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 15px cyan;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px cyan;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .error {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+            animation: shake 0.5s linear;
+        }
+
+        /* PREDICTION PAGE */
+        #prediction-page {
+            display: none;
+            background: rgba(17, 24, 39, 0.95);
+            border: 2px solid cyan;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #prediction-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffff);
+            animation: rainbow 3s linear infinite;
+        }
+
+        .pred-title {
+            font-size: 24px;
+            color: cyan;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px cyan;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .info-box {
+            border: 2px solid cyan;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: cyan;
+            font-size: 16px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+            animation: slideIn 0.5s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .number-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .num-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: black;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px cyan;
+            border: 2px solid cyan;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .num-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px cyan;
+        }
+
+        /* Telegram Contact */
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #0088cc, #00aaff);
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.7);
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .telegram-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.9);
+        }
+
+        .telegram-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px cyan; }
+            to { text-shadow: 0 0 20px cyan, 0 0 30px cyan; }
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Loading animation */
+        .loader {
+            display: none;
+            width: 48px;
+            height: 48px;
+            border: 5px solid cyan;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+            margin: 15px auto;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="login-box" class="container">
+        <h1 class="floating">✨ 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐖𝐄𝐁 𝐏𝐑𝐄𝐃𝐈𝐂𝐓𝐎𝐑 ✨</h1>
+        <div class="input-group">
+            <input type="password" id="password" placeholder="@ADITYA_TRADER6900">
+        </div>
+        <button onclick="checkLogin()">Unlock</button>
+        <div class="loader" id="loader"></div>
+        <p class="error" id="error-message">Wrong Key! ᴅᴍ @ADITYA_TRADER6900 𝘍𝘖𝘙 𝘒𝘌𝘠.</p>
+    </div>
+
+    <!-- PREDICTION SYSTEM -->
+    <div id="prediction-page" class="container">
+        <h1 class="pred-title floating">⚡️ SDXX PREDICTOR ⚡️</h1>
+
+        <div class="info-box">
+            <p>Period: <span id="period-text">--</span></p>
+            <p>Signal: <span id="signal-text">--</span></p>
+        </div>
+
+        <div class="number-container">
+            <div class="num-circle" id="num1">-</div>
+            <div class="num-circle" id="num2">-</div>
+        </div>
+
+        <!-- Refresh Button -->
+        <button onclick="refreshPrediction()" style="margin-top: 15px;">
+            <i class="fas fa-sync-alt"></i> Refresh Prediction
+        </button>
+
+        <!-- Telegram Contact Button -->
+        <a href="https://t.me/+LAjvK1uZAPEyODA1" target="_blank" class="telegram-btn">
+            <i class="fab fa-telegram"></i> TG: @ADITYA_TRADER6900
+        </a>
+    </div>
+
+    <script>
+        function checkLogin() {
+            var pass = document.getElementById("password").value;
+            var errorMsg = document.getElementById("error-message");
+            var loader = document.getElementById("loader");
+            
+            // Show loading animation
+            loader.style.display = "block";
+            
+            // Key hidden in Base64
+            var hiddenKey = atob("U0RYWA=="); // Decodes to "SDXX"
+            
+            // Simulate network delay for better UX
+            setTimeout(function() {
+                if (pass === hiddenKey) {
+                    document.getElementById("login-box").style.opacity = "0";
+                    setTimeout(function() {
+                        document.getElementById("login-box").style.display = "none";
+                        document.getElementById("prediction-page").style.display = "block";
+                        setTimeout(function() {
+                            document.getElementById("prediction-page").style.opacity = "1";
+                            fetchPrediction();
+                        }, 100);
+                    }, 500);
+                } else {
+                    errorMsg.style.display = "block";
+                    loader.style.display = "none";
+                    // Shake animation for error
+                    errorMsg.style.animation = 'none';
+                    setTimeout(function() {
+                        errorMsg.style.animation = 'shake 0.5s linear';
+                    }, 10);
+                }
+            }, 1000);
+        }
+
+        const API_URL = 'https://api.bdg88zf.com/api/webapi/GetGameIssue';
+        const REQUEST_DATA = {
+            typeId: 1,
+            language: 0,
+            random: "e7fe6c090da2495ab8290dac551ef1ed",
+            signature: "1F390E2B2D8A55D693E57FD905AE73A7",
+            timestamp: 1723726679
+        };
+
+        let periodResults = {};
+
+        function fetchPrediction() {
+            // Show loading state for numbers
+            document.getElementById("num1").innerText = "...";
+            document.getElementById("num2").innerText = "...";
+            document.getElementById("period-text").innerText = "Loading...";
+            document.getElementById("signal-text").innerText = "Loading...";
+            
+            fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json;charset=UTF-8" },
+                body: JSON.stringify(REQUEST_DATA)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.data) {
+                    let issueNumber = data.data.issueNumber || "Unknown";
+
+                    if (!periodResults[issueNumber]) {
+                        let num1 = Math.floor(Math.random() * 10);
+                        let num2 = (num1 + 3) % 10;
+                        let sumDigits = issueNumber.split('').reduce((a, b) => a + parseInt(b), 0);
+                        let bigSmallPrediction = sumDigits % 2 === 0 ? "BIG" : "SMALL";
+                        periodResults[issueNumber] = {
+                            bigSmallPrediction,
+                            num1,
+                            num2
+                        };
+                    }
+
+                    let { bigSmallPrediction, num1, num2 } = periodResults[issueNumber];
+
+                    // Animate the numbers
+                    animateValue("period-text", "--", issueNumber, 500);
+                    animateValue("signal-text", "--", bigSmallPrediction, 500);
+                    animateValue("num1", "-", num1, 1000);
+                    animateValue("num2", "-", num2, 1000);
+                }
+            })
+            .catch(err => {
+                console.error("API Error:", err);
+                document.getElementById("period-text").innerText = "Error";
+                document.getElementById("signal-text").innerText = "Try Again";
+            });
+        }
+
+        function animateValue(elementId, start, end, duration) {
+            let element = document.getElementById(elementId);
+            let startTime = null;
+            
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                
+                if (typeof start === "number" && typeof end === "number") {
+                    // For numbers
+                    element.innerText = Math.floor(progress * (end - start) + start);
+                } else {
+                    // For text
+                    if (progress > 0.5) {
+                        element.innerText = end;
+                    }
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    element.innerText = end;
+                }
+            }
+            
+            window.requestAnimationFrame(step);
+        }
+
+        function refreshPrediction() {
+            // Add refresh animation
+            const predictionPage = document.getElementById("prediction-page");
+            predictionPage.style.transform = "scale(0.95)";
+            predictionPage.style.opacity = "0.8";
+            
+            setTimeout(function() {
+                predictionPage.style.transform = "scale(1)";
+                predictionPage.style.opacity = "1";
+                fetchPrediction();
+            }, 300);
+        }
+
+        // Add enter key support for password field
+        document.getElementById("password").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkLogin();
+            }
+        });
+    </script>
+</body>
+</html>
